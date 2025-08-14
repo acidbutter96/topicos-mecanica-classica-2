@@ -1,0 +1,1308 @@
+% abtex2-modelo-artigo.tex, v-1.9.2 laurocesar
+% Copyright 2012-2014 by abnTeX2 group at http://abntex2.googlecode.com/ 
+%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Artigo Acadêmico em conformidade com
+% ABNT NBR 6022:2003: Informação e documentação - Artigo em publicação 
+% periódica científica impressa - Apresentação
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	article,			% indica que é um artigo acadêmico
+	11pt,				% tamanho da fonte
+	oneside,			% para impressão apenas no verso. Oposto a twoside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE % títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	sumario=tradicional
+	]{abntex2}
+
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{nomencl} 			% Lista de simbolos
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+
+
+% ---
+		
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+% ---
+		
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+\title{topicos-mecanica-classica-2}
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Tópicos em Mecânica Clássica}
+\autor{Marcos Pereira - 16/0135851}
+\local{Brasil}
+\data{09/07/2018}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={Tópicos em Mecânica Clássica},
+	    pdfcreator={Marcos Pereira},
+		pdfkeywords={mecânica clássica}{phasespace}{hamiltonian dynamics}{holonomicsconstraints}{topicos}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ---
+% Altera as margens padrões
+% ---
+\setlrmarginsandblock{3cm}{3cm}{*}
+\setulmarginsandblock{3cm}{3cm}{*}
+\checkandfixthelayout
+% ---
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% Espaçamento simples
+\SingleSpacing
+
+
+%personalizados
+\usepackage{amsmath,mathptm,mathrsfs,esint,bm,bbold,bbold}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\I}{i}
+\DeclareMathOperator{\e}{e}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\tr}{tr}
+%Declaração
+
+\newcommand{\poisson}[2]{\left[#1,#2\right]}
+\newcommand{\q}{\mathbf{q}}
+\newcommand{\p}{\mathbf{p}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\parcial}[3]{\frac{\partial^{#3}#1}{\partial #2^{#3}}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bz}{\mathbf{z}}
+
+%Greek
+\newcommand{\bomega}{\bm{\omega}}
+\newcommand{\bkappa}{\bm{\kappa}}
+\newcommand{\balpha}{\bm{\alpha}}
+\newcommand{\bbeta}{\bm{\beta}}
+%CAPITAL
+\newcommand{\J}{\mathbf{J}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\order}[2]{\mathcal{O}\left[#1^{#2}\right]}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calT}{\mathcal{T}}
+
+
+%cu sujo cuceta
+%\numberwithin{equation}{subsection} %IMPORTANTE
+\usepackage{caption}
+\DeclareCaptionType{eqsub}[][List of equations]
+\captionsetup[eqsub]{labelformat=empty}
+%plot
+\newtheorem{defi}{Definição}
+\newtheorem{teo}{Teorema}
+\usepackage{braket}
+\usepackage{siunitx}
+\numberwithin{equation}{subsection}
+\usepackage[makeroom]{cancel}
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+%---
+%
+% Se desejar escrever o artigo em duas colunas, descomente a linha abaixo
+% e a linha com o texto ``FIM DE ARTIGO EM DUAS COLUNAS''.
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+%
+%---
+% página de titulo
+\maketitle
+
+% resumo em português
+\begin{resumoumacoluna}
+ \vspace{\onelineskip}
+ O formalismo hamiltoniano possui ferramentas poderosas que simplificam o processo da descrição de um sistema mecânico clássico. Lançando mão das transformações canônicas podemos utilizar uma infinidade de transformações às equações de hamilton e as equações de movimento preservarão sua canonicidade. Pode-se desenvolver métodos mais gerais e diretos para encontrar as equações de movimento de um dado sistema físico, métodos ainda mais gerais que os utilizados no formalismo lagrangiano. 
+ \noindent
+
+ \textbf{Palavras-chaves}: mecânica clássica. transformação de legendre. dinâmica hamiltoniana.transformação canônicas. geometria simplética. método de Hamilton-Jacobi. separação de variáveis. espaço de fases. integrais invariantes.
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\section*{Introdução}
+\addcontentsline{toc}{section}{Introdução}
+O formalismo hamiltoniano possui ferramentas poderosas que simplificam o processo da descrição de um sistema mecânico clássico. Lançando mão das transformações canônicas podemos utilizar uma infinidade de transformações às equações de hamilton e as equações de movimento preservarão sua canonicidade. Pode-se desenvolver métodos mais gerais e diretos para encontrar as equações de movimento de um dado sistema físico, métodos ainda mais gerais que os utilizados no formalismo lagrangiano.
+
+Formulado pelo matemático e físico irlandês William Rowan Hamilton, podemos encontrar o sistema de equações hamiltonianas a partir do formalismo lagrangiano com a transformação de Legendre, a partir do sistema de $s$ equações diferenciais de segunda ordem encontramos um sistema equivalente com $2s$ equações diferenciais de primeira ordem.
+
+Toda formulação pode ser encontrada sem a necessidade de se recorrer às equações de Lagrange, usando estruturas simpléticas, 2-formas diferenciais não degeneradas e fechadas em variedades \cite{arnold2013mathematical}. A dinâmica de Hamilton abre espaço para transformações canônicas mais gerais do que somente as transformações de coordenadas que realizávamos dentro do formalismo lagrangiano, até mesmo a evolução de um sistema mecânico pode ser descrito por transformações canônicas.
+
+\section{Dinâmica de Hamilton e Transformações Canônicas}\label{sec1}
+\subsection{Transformação de Legendre e Equações de Hamilton}\label{subsec11}
+Um sistema físico com $n$ graus de liberdade pode ser unicamente descrito através de $s$ equações diferenciais de segunda ordem obtidos a partir do princípio da ação mínima.
+
+A transformação de Legendre da lagrangiana do dado sistema físico permite a obtenção de $2s$ equações diferenciais de primeira ordem que possuem equivalência com as equações de Lagrange. A transformação de Legendre da lagrangiana é denominada hamiltoniana do sistema:
+\begin{equation}
+H=\mathbf{p}\cdot \dot{\mathbf{q}}-L
+\end{equation}
+portanto se $\mathbf{p}=\frac{\partial L}{\partial \dot{\mathbf{q}}}$, a hamiltoniana depende somente de $\mathbf{p}$ e $\mathbf{q}$, a diferencial da hamiltoniana é
+\begin{displaymath}
+dH=\frac{\partial H}{\partial \mathbf{p}}d\mathbf{p}+\frac{\partial H}{\partial \mathbf{q}}d\mathbf{q}+\frac{\partial H}{\partial t}dt
+\end{displaymath}
+que deve ser igual a
+\begin{displaymath}
+dH=\dot{\mathbf{q}}d\mathbf{p}-\frac{\partial L}{\partial \mathbf{q}}d\mathbf{q}-\frac{\partial L}{\partial t}dt
+\end{displaymath}
+segue então as equações de Hamilton
+\begin{align*}
+\frac{\partial H}{\partial \mathbf{q}}&=-\dot{\mathbf{p}}\\
+\frac{\partial H}{\partial \mathbf{p}}&=\dot{\mathbf{q}}\\
+\frac{\partial H}{\partial t}&=-\frac{\partial L}{\partial t}
+\end{align*}
+se $\mathbf{q}$ satisfaz as equações de Lagrange então também satisfaz as equações de Hamilton, ou seja, o conjunto de equações de Lagrange e Hamilton são equivalentes.
+
+\subsection{Forma Simplética das Equações de Hamilton}\label{subsec12}
+
+Definimos a matriz simplética como uma matriz de ordem $n=\left(2s\right)\times \left(2s\right)$
+\begin{displaymath}
+\bm{\omega}=\begin{bmatrix}
+\mathbb{0}&\mathbb{1}\\
+-\mathbb{1}&\mathbb{0}
+\end{bmatrix}
+\end{displaymath}
+e reescrevemos as equações de Hamilton na forma simplética
+\begin{displaymath}
+\dot{\mathbf{z}}=\bm{\omega}\frac{\partial H}{\partial \mathbf{z}}
+\end{displaymath}
+onde
+\begin{align}
+\mathbf{z}=\begin{bmatrix}
+q^1&\cdots&q^s&p_1&\cdots&p_s
+\end{bmatrix}^{T}\label{eq:quantz}
+\end{align}
+ou seja
+\begin{align*}
+z^i&=q^i&z^{i+s}&=p_i
+\end{align*}
+além disso
+\begin{align*}
+\omega^{ij}&=0&\omega^{i,s+j}&=\delta^{ij}&\omega^{i+s,j}&=-\delta^{ij}
+\end{align*}
+e as equações de Hamilton tornam-se
+\begin{align}
+\dot{q}^i=\omega^{ij}\frac{\partial H}{\partial z^{j}}=-\delta^{ij}\frac{\partial H}{\partial z^{n+j}}=-\frac{\partial H}{\partial p_i}
+\end{align}
+e
+\begin{align}
+\dot{p}_{i}=\omega^{i+n,j}\frac{\partial H}{\partial z^{j}}=\delta^{ij}\frac{\partial H}{\partial q_j}=\frac{\partial H}{\partial q_i}\,.
+\end{align}
+
+
+\subsection{Parênteses de Poisson}\label{subsec13}
+
+Seja $A$ uma quantidade física $$A=A\left(\mathbf{p},\mathbf{q}\right)\,,$$ sua derivada total em relação ao tempo é
+\begin{equation}
+\frac{dA}{\partial t}=\frac{\partial A}{\partial \mathbf{q}}\dot{\mathbf{q}}+\frac{\partial A}{\partial \mathbf{p}}\dot{\mathbf{p}}+\frac{\partial A}{\partial t}
+\end{equation}
+utilizando as equações de Hamilton obtemos
+\begin{equation}
+\frac{dA}{dt}=\frac{\partial A}{\partial t}+\left[\frac{\partial A }{\partial \mathbf{q}}\frac{\partial H}{\partial \mathbf{p}}-\frac{\partial A}{\partial \mathbf{p}}\frac{\partial H}{\partial \mathbf{q}}\right]=\frac{\partial A}{\partial t}+\boxed{\left[H,A\right]}\label{eq:poisson}
+\end{equation}
+o termo entre colchetes é denominado \textbf{parênteses de Poisson} de $H$ e $A$. Se $A$ é uma integral do movimento, pelo teorema de Noether, são invariantes sob deslocamentos temporais e serão constantes ao longo do desenvolvimento do sistema \cite{landau2000mechanics}, portanto
+\begin{displaymath}
+\left[A,H\right]=-\frac{\partial A}{\partial t}=0
+\end{displaymath}
+os parênteses de Poisson em relação à hamiltoniana de variáveis cíclicas se anulam. Alguns parênteses de Poisson fundamentais são
+\begin{align}
+\left[H,\mathbf{q}\right]&=\frac{\partial H}{\partial \mathbf{p}}\frac{\partial \mathbf{q}}{\partial \mathbf{q}}-\frac{\partial H}{\partial \mathbf{q}}\frac{\partial \mathbf{q}}{\partial \mathbf{p}}=\frac{\partial H}{\partial \mathbf{p}}\\
+\left[H,\mathbf{p}\right]&=\frac{\partial H}{\partial \mathbf{p}}\frac{\partial \mathbf{p}}{\partial \mathbf{q}}-\frac{\partial H}{\partial \mathbf{q}}\frac{\partial \mathbf{p}}{\partial \mathbf{p}}=-\frac{\partial H}{\partial \mathbf{q}}\,.
+\end{align}
+
+Os parênteses de Poisson entre duas quantidades podem ser representados na forma simplética como
+\begin{displaymath}
+\poisson{\p}{\q}_{\bz}=\frac{\partial \p}{\partial \bz}\bomega\frac{\partial \q}{\partial \bz}
+\end{displaymath}
+com $\bz$ definido em \ref{eq:quantz}.
+
+
+\subsection{Ação como função das coordenadas}\label{subsec14}
+O princípio de Hamilton afirma que o movimento real de um determinado sistema físico é aquela cuja trajetória minimiza a variação da ação, ou seja,
+\begin{displaymath}
+\delta S\left[\mathbf{q}_{r}\right]=0
+\end{displaymath}
+se $\mathbf{q}_{r}$ é a trajetória real.
+
+A variação da ação $\delta S$ é uma quantidade que caracteriza e compara os valores de $S$ para $\mathbf{q}_{n}$ trajetórias que possuem mesmas condições de contorno
+\begin{align*}
+\mathbf{q}^{1}&=\mathbf{q}_{n}\left(t_1\right)\\
+\mathbf{q}^{2}&=\mathbf{q}_{n}\left(t_2\right)\,.
+\end{align*}
+
+Se impormos a condição de que as curvas coincidem apenas no ponto inicial $$\mathbf{q}_{n}\left(t_1\right)=\mathbf{q}^{1}$$ 
+e permitirmos que o ponto final $$\mathbf{q}_{n}\left(t_2\right)\neq \mathbf{q}_{m}\left(t_2\right),~~n\neq m$$, estaremos interessados em analisar a ação como coordenada do tempo $t_2$. A variação da ação de um sistema que satisfaz as equações de Lagrange é
+\begin{displaymath}
+\delta S=\mathbf{p}\delta \mathbf{q}(t_2)+\int\limits_{t_1}^{t_2}\frac{\delta L}{\delta \mathbf{q}}\delta \mathbf{q}dt=\mathbf{p}\delta\mathbf{q}
+\end{displaymath}
+e obtemos
+\begin{displaymath}
+\delta S=\mathbf{p}\delta \mathbf{q}
+\end{displaymath}
+Seja $t_2=t$, têm-se
+\begin{displaymath}
+\frac{dS}{dt}=\frac{d}{dt}\int\limits_{t_1}^{t}Ldt=L\left(t\right)\,,
+\end{displaymath}
+que nos leva a
+\begin{displaymath}
+\frac{dS}{dt}=\frac{\partial S}{\partial t}+\frac{\partial S}{\partial \mathbf{q}}\dot{\mathbf{q}}\,,
+\end{displaymath}
+ou seja
+\begin{displaymath}
+\frac{dS}{dt}=\mathbf{p}\dot{\mathbf{q}}-H
+\end{displaymath}
+e
+\begin{equation}\label{eq:actionhamilton}
+dS=\mathbf{p }d\mathbf{q}-Hdt\,,
+\end{equation}
+portanto
+\begin{equation}
+\frac{\partial S}{\partial \mathbf{q}}=\mathbf{p}\,.
+\end{equation}
+
+Mais genericamente, se as condições de contorno nos dois extremos são variáveis, alteram a forma da ação e a variação dessas quantidades é dada por
+\begin{displaymath}
+d'S=dS_2-dS_1=\mathbf{p}^{(2)}d\mathbf{q}^{(2)}-H^{(2)}dt^{(2)}-\left(\mathbf{p}^{(1)}d\mathbf{q}^{(1)}-H^{(1)}dt^{(1)}
+\right)\,,\end{displaymath}
+\textit{o estado final de um sistema portanto não pode ser uma função arbitrária do seu estado inicial}, a diferencial $d'S$ é uma diferencial inexata e os movimentos possíveis são todos aqueles que tornam a diferencial inexata $d'S$ uma diferencial exata $dS$ (portanto integrável). O princípio da ação mínima restringe os movimentos possíveis de um sistema a casos específicos e particulares independentemente da lagrangiana.
+
+As equações de Hamilton podem ser devidamente obtidas a partir do princípio de Hamilton \footnote{Tendo em mãos que $L=\mathbf{p}\dot{\mathbf{q}}-H$}
+\begin{align}\label{eq:actionhamiltonn}
+S=\int \mathbf{p}d\mathbf{q}-Hdt\,.
+\end{align}
+A variação da ação é, portanto
+\begin{align}
+\delta S&=\int\delta \mathbf{p}d\mathbf{q}+\mathbf{p}d\delta\mathbf{q}-\left(\frac{\partial H}{\partial \mathbf{q}}\delta \mathbf{q}+\frac{\partial H}{\partial \mathbf{p}}\delta \mathbf{p}\right)dt\label{eq:minact}\\
+%segunda linha
+&=\int \delta \mathbf{p}\left(d\mathbf{q}-\frac{\partial H}{\partial \mathbf{p}}dt\right)-\int \frac{\partial H}{\partial \mathbf{q}}\delta \mathbf{q}dt+\int \mathbf{p}d\delta \mathbf{q}\nonumber\\
+%terceira linha
+&=\int \delta \mathbf{p}\left(d\mathbf{q}-\frac{\partial H}{\partial \mathbf{p}}dt\right)-\int \frac{\partial H}{\partial \mathbf{q}}\delta \mathbf{q}dt+\mathbf{p}\cancelto{0}{\delta \mathbf{q}}-\int \delta \mathbf{q}d\mathbf{p}\nonumber\\
+%quarta linha
+&=\int \left[\delta \mathbf{p}\left(d\mathbf{q}-\frac{\partial H}{\partial \mathbf{p}}dt\right)-\delta \mathbf{q}\left(d\mathbf{p}+\frac{\partial H}{\partial \mathbf{q}}dt\right)\right]\,.
+\end{align}
+
+O resultado pôde ser obtido usando integração por partes no segundo termo e assumindo as condições de extremo para $\delta\mathbf{q}$: $$\left.\mathbf{p}\delta \mathbf{q}\right|_{t_1}^{t_2}=0\,,$$
+como $\delta \mathbf{q}$ e $\delta\mathbf{p}$ são arbitrários, então a condição para que $\delta S$ seja um extremo é:
+\begin{align*}
+d\mathbf{q}&=\frac{\partial H}{\partial \mathbf{p}}dt\\
+d\mathbf{p}&=-\frac{\partial H}{\partial \mathbf{q}}dt\,
+\end{align*}
+que são as equações de Hamilton na forma diferencial.
+
+\subsection{Transformações Canônicas}\label{subsec15}
+
+As equações de movimento obtidas a partir de uma lagrangiana é independe do sistema de coordenadas escolhido, o desenvolvimento do sistema é unicamente definido pela relação entre as posições, velocidades e acelerações. Significa que as equações de Euler-Lagrange são invariantes ao sistema de coordenadas escolhido, ou seja, são invariantes sob transformações como
+\begin{equation}
+\label{eq:canonica}
+\mathbf{q}\to \mathbf{Q}\left(\mathbf{q},t\right)\, .
+\end{equation}
+Se as equações de Euler-Lagrange são invariantes sob as transformações inversíveis \ref{eq:canonica}, as equações de Hamilton também serão. Devido ao fato da hamiltoniana ser dependente do momento e coordenada e de o momento possuir dependência com a coordenada, a transformação \ref{eq:canonica} transforma as duas quantidades $\mathbf{q}$ e $\mathbf{p}$:
+\begin{align}
+\label{eq:transfcanon}
+\mathbf{Q}&=\mathbf{Q}\left(\mathbf{q},\mathbf{p},t\right)& \mathbf{P}&=\mathbf{P}\left(\mathbf{q},\mathbf{p},t\right)
+\end{align}
+possibilitando uma gama maior de transformações, além da mudança de sistema de coordenadas que efetuamos anteriormente. As equações de movimento são invariantes sob as transformações como \ref{eq:transfcanon}, elas preservam sua \textit{canonicidade}, denomina-se essa classe de transformações como \textbf{Transformações Canônicas}.
+
+Partindo do princípio de Hamilton da ação mínima, aplicando a transformação \ref{eq:transfcanon} em \ref{eq:minact} obtendo
+\begin{equation}
+\delta S=\delta \int \mathbf{P}d\mathbf{Q}-H'dt=0
+\end{equation}
+onde $H'=H'\left(\mathbf{P},\mathbf{Q}\right)$. Tendo em vista que
+\begin{equation}
+\delta S=\delta \int \mathbf{p}d\mathbf{q}-Hdt=0
+\end{equation}
+com $H=H\left(\mathbf{p},\mathbf{q}\right)$. A variação da ação é invariante sob a adição de uma função derivada no tempo, ou seja se
+\begin{displaymath}
+L'=L+\frac{d\mathcal{L}}{dt}
+\end{displaymath}
+então
+\begin{displaymath}
+\delta \int Ldt=\delta \int L'+\frac{d\mathcal{L}}{dt}dt=\delta S'+\cancelto{0}{\delta \mathcal{L}}
+\end{displaymath}
+\begin{displaymath}
+\delta S=\delta S'\,,
+\end{displaymath}
+as duas lagrangianas produzem mesmas equações de movimento, isso ocorre por causa da condição de extremo imposta pelo princípio da mínima ação: 
+\begin{displaymath}
+\delta S+\delta \int dF=\delta S
+\end{displaymath}
+e
+\begin{equation}
+\delta \int \mathbf{p}d\mathbf{q}-Hdt=\delta \int \left(\mathbf{P}d\mathbf{Q}-H'dt+dF\right)
+\end{equation}
+que nos leva à
+\begin{equation}
+dF=\mathbf{p}d\mathbf{q}-\mathbf{P}d\mathbf{Q}+\left(H'-H\right)dt
+\label{eq:fungera}
+\end{equation}
+e a partir da relação verificamos que
+\begin{align}
+\frac{\partial F}{\partial\mathbf{q}}&=\mathbf{p}&\frac{\partial F}{\partial \mathbf{Q}}&=-\mathbf{P}&H'&=H+\frac{\partial F}{\partial t}\,.\label{eq:canontrans}
+\end{align}
+
+Qualquer transformação inversível que satisfaça as condições \ref{eq:canontrans} é dita canônica e são caracterizadas por funções geradoras $F$ e pela hamiltoniana $H'$. A função geradora depende da coordenada $\mathbf{q}$, de sua transformação canônica $\mathbf{Q}$ e do tempo, porém podem ser expressadas em termos da coordenada $\mathbf{q}$ e do novo momento $\mathbf{P}$. Utilizando a regra do produto da diferenciação, reescrevemos \ref{eq:fungera} como
+\begin{align}
+dF&=\mathbf{p}d\mathbf{q}-\mathbf{P}d\mathbf{Q}+\left(H'-H\right)dt=\mathbf{p}d\mathbf{q}-d\left(\mathbf{P}\mathbf{Q}\right)+\mathbf{Q}d\mathbf{P}+\left(H'-H\right)dt\nonumber \\
+d\left(F+\mathbf{P}\mathbf{Q}\right)&=\mathbf{p}d\mathbf{q}+\mathbf{Q}d\mathbf{P}+\left(H'-H\right)dt=d\xi\, ,
+\end{align}
+e encontramos outra função geradora que depende de $\mathbf{q}$ e $\mathbf{P}$:
+\begin{align}
+\frac{\partial \xi}{\partial \mathbf{q}}&=\mathbf{p}&\frac{\partial \xi}{\partial \mathbf{P}}&=\mathbf{Q}&H'&=H+\frac{\partial \xi}{\partial t}\,.
+\end{align}
+
+Ainda podemos definir transformações canônicas cujas funções geradoras apresentam dependências como
+\begin{align*}
+\xi^{1}&=\xi^{1}\left(\mathbf{Q},\mathbf{p},t\right)&\xi^{2}&=\xi^{2}\left(\mathbf{p},\mathbf{P},t\right)\,,
+\end{align*}
+para qualquer função geradora a relação entre as duas hamiltonianas sempre é expressada como a diferença entre elas, isso é, a derivada parcial em relação ao tempo é a diferença das duas hamiltonianas $$\frac{\partial \xi}{\partial t}=H'-H\,,$$ e se o tempo é uma variável cíclica, a função geradora não possui dependência explicita do tempo e caímos no caso onde $$H'=H\, ,$$ bastando somente realizarmos a substituição $\left(\mathbf{q},\mathbf{p}\right)\rightleftarrows\left(\mathbf{Q},\mathbf{P}\right)$, que mostra que a nova hamiltoniana é obtida pela simples troca das quantidades pelas novas quantidades transformadas.
+
+De modo geral, se derivarmos as novas quantidades transformadas \ref{eq:canontrans} em relação ao tempo, obtemos pelas \ref{eq:poisson}, os parênteses de Poisson das quantidades $\Q,\PP$ em relação às antigas quantidades $\q,\p$:
+\begin{align}
+\frac{d\mathbf{Q}}{dt}&=\frac{\partial \mathbf{Q}}{\partial \mathbf{q}}\frac{\partial H}{\partial \mathbf{p}}-\frac{\partial \mathbf{Q}}{\partial \mathbf{p}}\frac{\partial H}{\partial \PP}=\poisson{\mathbf{Q}}{H}_{\mathbf{q},\mathbf{p}}\label{eq:poisson21}\\
+\frac{d\mathbf{P}}{dt}&=\frac{\partial \mathbf{P}}{\partial \mathbf{q}}\frac{\partial H}{\partial \mathbf{p}}-\frac{\partial \mathbf{P}}{\partial \mathbf{p}}\frac{\partial H}{\partial \mathbf{q}}=\poisson{\mathbf{P}}{H}_{\mathbf{q},\mathbf{p}}\,,\label{eq:poisson22}
+\end{align}
+além da relação acima, considerando os casos em que $$\parcial{\xi}{t}{}=0\,,~~H\left(\Q\left(\q,\p\right),\PP\left(\q,\p\right)\right)=H\left(\q,\p\right)$$
+podemos obter
+\begin{align}
+\parcial{H}{t}{}&=\parcial{H'}{\Q}{}\parcial{\Q}{\q}{}+\frac{\partial H'}{\partial \mathbf{P}}\frac{\partial \mathbf{P}}{\partial \mathbf{q}}\\
+\frac{\partial H}{\partial \mathbf{p}}&=\frac{\partial H'}{\partial \mathbf{Q}}\frac{\partial \mathbf{Q}}{\partial \mathbf{p}}+\frac{\partial H'}{\partial \mathbf{P}}\frac{\partial \mathbf{P}}{\partial \mathbf{p}}
+\end{align}
+que permite reescrever \ref{eq:poisson21} e \ref{eq:poisson22} como
+\begin{align}
+\frac{d\Q}{dt}&=\frac{\partial H'}{\partial \PP}\left[\frac{\partial \Q }{\partial \q}\frac{\partial \PP}{\partial \p}-\frac{\partial \Q}{\partial \p}\frac{\partial \PP}{\partial \q}\right]=\frac{\partial H'}{\partial \mathbf{p}}\poisson{\Q}{\PP}_{\q,\p}\label{eq:hamiltoncanon1}\\
+\frac{d\mathbf{P}}{dt}&=\frac{\partial H'}{\partial \PP}\left[\frac{\partial \Q}{\partial \p}\frac{\partial \PP}{\partial \q}-\frac{\partial \Q}{\partial \q}\frac{\partial \PP}{\partial \p}\right]=-\frac{\partial H'}{\partial \Q}\poisson{\Q}{\PP}_{\q,\p}\,.\label{eq:hamiltoncanon2}
+\end{align}
+
+Para que as equações \ref{eq:poisson21} e \ref{eq:poisson22} sejam as equações de Hamilton, deve-se impor a condição de que os parênteses de Poisson seja constante
+\begin{align*}
+\poisson{\Q}{\PP}_{\q,\p}=\zeta\,,
+\end{align*}
+e as novas equações de Hamilton serão:
+\begin{displaymath}
+\dot{\Q}=\parcial{\tilde{H}}{\PP}{},~~~\dot{\PP}=-\parcial{\tilde{H}}{\Q}{}
+\end{displaymath}
+com $$\tilde{H}\left(\Q,\PP\right)=\zeta H'\,.$$ É importante notar que tanto \ref{eq:hamiltoncanon1} como \ref{eq:hamiltoncanon2} independem da hamiltoniana.
+
+Para todos casos onde $\poisson{\Q}{\PP}_{\q,\p}=\zeta$, essa transformação é dita canônica, tomando $\zeta=1$ as equações de Hamilton são
+\begin{displaymath}
+\dot{\Q}=\parcial{H'}{\PP}{},~~~\dot{\PP}=-\frac{\partial H'}{\partial \Q}\,.
+\end{displaymath}
+
+\subsection{Invariância dos Parênteses de Poisson}\label{subsec16}
+
+O formalismo Hamiltoniano nos permite realizar uma variedade maior de transformações canônicas, diferente do Lagrangiano que só permitia transformações entre as coordenadas generalizadas. As transformações canônicas relacionam as novas quantidades $\mathbf{P},\mathbf{Q}$ com ambas coordenadas e momentos generalizados, portanto não há distinção entre coordenada e momento. Denominamos as quantidades $\mathbf{p}$ e $\mathbf{q}$ de quantidades canônicas conjugadas \cite{lemos2007mecanica}.
+
+
+Seja $\bz\left(\bx\right)\to \bx\left(\bz\right)$, a partir da foram simplética das equações de Hamilton, obtemos
+\begin{align}\label{eq:transcanon1}
+\dot{\mathbf{x}}&=\frac{\partial \mathbf{x}}{\partial \mathbf{z}}\dot{\mathbf{z}}=\frac{\partial \mathbf{x}}{\partial \mathbf{z}}\bm{\omega}\frac{\partial H}{\partial \mathbf{z}}\,,
+\end{align}
+supondo que a função geradora da transformação independa do tempo obtemos
+\begin{align}
+\dot{\mathbf{x}}=\parcial{\bx}{\bz}{}\bomega\parcial{H'}{\bx}{}\parcial{\bx}{\bz}{}
+\label{eq:firstjacob}
+\end{align}
+o ultimo termo é a \textit{matriz jacobiana}, reescrevemos a ultima equação em termos das componentes
+\begin{displaymath}
+\dot{x}^{i}=\parcial{x^i}{z_j}{}\omega^{jk}\frac{\partial H'}{\partial x^l}\frac{\partial x^l}{\partial z_k}\,,
+\end{displaymath}
+a matriz jacobiana é simétrica, portanto
+\begin{align*}
+J_{ij}=\parcial{x^i}{z_j}{}&=\parcial{x^l}{z_k}{}=J^{T}_{lk}
+\end{align*}
+e
+\begin{align*}
+\parcial{x^i}{z_j}{}\omega^{ij}\parcial{x^l}{z_k}{}=\zeta \omega_{il}
+\end{align*}
+ou seja
+\begin{align}\label{eq:jacobsimpl}
+\left[\bx,\bx\right]_{\bz}=\J\bomega\J^{T}=\zeta \bomega'\,,
+\end{align}
+a condição em \ref{eq:jacobsimpl} é suficiente para que as equações em \ref{eq:transcanon1} sejam equações de Hamilton, para $\left[\bx,\bx\right]_{\bz}=\bomega'$, têm-se $\zeta =1$ a as equações de Hamilton serão
+\begin{align*}
+\dot{\bx}=\bomega'\parcial{H'}{\bx}{}\,,
+\end{align*}
+uma transformação canônica com $\zeta=1$ é dita univalente \cite{deriglazov2016classical}.
+
+Uma matriz jacobiana que satisfaça as condições acima é chamada de \textit{matriz jacobiana simplética}, se satisfeitas, as transformações são canônicas,
+ além disso é fácil verificar que para qualquer quantidade $f\left(z^i\right)$ e $g\left(z^i\right)$, os parênteses de Poisson entre essas quantidades podem ser reescritos como
+\begin{align*}
+\poisson{f}{g}=\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p^i}-\frac{\partial f}{\partial p^i}\frac{\partial g}{\partial q^i}=\frac{\partial f}{\partial z^i}\omega^{ij}\frac{\partial g}{\partial z^j}\,,
+\end{align*}
+realizando a transformação\footnote{Importante notar que $x^i\to z^i$ equivale a $\left(\q,\p\right)\to \left(\PP,\Q\right)$} \begin{align}
+z^i&\longrightarrow x^i
+\end{align}
+obtemos
+\begin{align*}
+\poisson{f}{g}_{q,p}&=\frac{\partial f}{\partial x^k}\frac{\partial x^k}{\partial z^i}\omega^{ij}\frac{\partial f}{\partial x^l}\frac{\partial x^l}{\partial z^j}=\frac{\partial f}{\partial x^k}\omega'^{kl}\frac{\partial g}{\partial x^l}=\poisson{f}{g}_{P,Q}
+\end{align*}
+os parênteses de Poisson são invariantes sob transformações canônicas.
+
+\subsection{Transformações Canônicas Infinitesimais}\label{subsec17}
+
+Considere a transformação
+\begin{align*}
+\q&\to \Q=\q+\epsilon \F\left(\q,\p\right)\\
+\p&\to \PP=\p+\epsilon\E\left(\q,\p\right)
+\end{align*}
+ela é equivalente à
+\begin{displaymath}
+\bz\to \Z\left(\bz,\epsilon\right)=\bz+\epsilon \bm{\xi}\left(\bz\right)
+\end{displaymath}
+o parênteses de Poisson entre $\Z$ e $\Z$ é
+\begin{align}
+\poisson{Z^i}{Z^j}&=\frac{\partial Z^i}{\partial z^k}\omega^{kl}\frac{\partial Z^j}{\partial z^l}=\frac{\partial}{\partial z^k}\left(z^i+\epsilon \xi^i\right)\omega^{kl}\frac{\partial }{\partial z^l}\left(z^j+\epsilon\xi^j\right)\\
+%segunda linha
+&=\delta^{ik}\omega^{kl}\left(\delta^{jl}+\epsilon\frac{\partial \xi^j}{\partial z^l}\right)+\epsilon\frac{\partial \xi^i}{\partial z^k}\omega^{kl}\left(\delta^{jl}+\epsilon\frac{\partial \xi^j}{\partial z^l}\right)\nonumber\\
+%terceira linha
+&=\omega^{ij}+\epsilon\left(\omega^{il}\frac{\partial \xi^j}{\partial z^l}+\frac{\partial \xi^i}{\partial z^k}\omega^{kj}\right)+\epsilon^2\left[\xi^i,\xi^j\right]\label{eq:between}
+\end{align}
+se o argumento $\epsilon$ é infinitesimal, os termos de ordem superior na \ref{eq:between} podem ser ignorados, e se essa transformação satisfaz a condição de canonicidade, então:
+\begin{align*}
+\omega^{il}\frac{\partial \xi^i}{\partial z^l}+\frac{\partial \xi^i}{\partial z^k}\omega^{kl}=0\,,
+\end{align*}
+e portanto ela é uma transformação bem semelhante à transformação canônica identidade, o parênteses de Poisson é
+\begin{displaymath}
+\left[Z^i,Z^j\right]=\omega^{ij}+\mathcal{O}\left[\epsilon^2\right]\,.
+\end{displaymath}
+
+Podemos encontrar a transformação identidade com $\epsilon=0$
+\begin{align}\label{eq:canoninfit}
+\Z\left(\bz,\epsilon\right)=\bz+\epsilon\mathbf{G}\longrightarrow \Z\left(\bz,0\right)=\bz\,,
+\end{align}
+fazendo $\epsilon\to t$\footnote{$t$ continua sendo uma quantidade infinitesimal.} podemos fazer uma expansão de Maclaurin da transformação ignorando os termos de ordem superior a 2
+\begin{align}\label{eq:canontaylor}
+\Z=\bz+t\left.\frac{\partial \Z}{\partial t}\right|_{t=0}
+\end{align}
+comparando \ref{eq:canontaylor} com \ref{eq:canoninfit} obtemos
+\begin{displaymath}
+\mathbf{G}=\left.\frac{\partial \Z}{\partial t}\right|_{t=0}
+\end{displaymath}
+
+A evolução temporal de um sistema pode ser visto como uma transformação canônica cuja função geradora é a hamiltoniana H
+\begin{align*}
+\bz_0 &\to \bz\\
+\left(\q_0,\p_0\right)&\to \left(\q\left(t\right),\p\left(t\right)\right)\,.
+\end{align*}
+%\subsection{Geradores de Transformações Canônicas Infinitesimais, Ação Como Função Geradora}\ref{subsec18}
+%
+%Seja $\mathbf{G}$ o gerador de uma transformação canônica infinitesimal, verificamos que
+%\begin{displaymath}
+%\mathbf{G}=\left.\frac{d\Z}{dt}\right|_{t=0}\,,
+%\end{displaymath}
+%então partimos para o fato que deve haver alguma função $\varPhi$ tal que
+%\begin{displaymath}
+%G^i=\left[z^i,\varPhi\right]=\frac{\partial z^i}{\partial z^k}\omega^{il}\frac{\partial \varPhi}{\partial z^l}=\omega^{kl}\frac{\partial \varPhi}{\partial z^l}
+%\end{displaymath}
+%
+%Dada uma transformação canônica na forma
+%\begin{align*}
+%\bz&\longrightarrow \Z\left(\bz,t\right)\,,
+%\end{align*}
+%assumindo que as quantidades $\PP$ dependam de $\Q$, obtemos a seguinte relação
+%\begin{align*}
+%Q^i&=Q^i\left(\q,\p,t\right)\\
+%P_i&=P_i\left(\q,\Q,t\right)
+%\end{align*}
+
+\section{Invariância do Volume no Espaço de Fases}\label{sec2}
+\subsection{Teorema de Liouville}\label{subsec21}
+O espaço de fases de um sistema n-dimensional é o espaço 2n-dimensional cujas coordenadas são as componentes da quantidade $\bz$: $q^1,\cdots,q^n,p_1,\cdots,p_i$, as equações de Hamilton geram um campo vetorial no espaço de fases
+\begin{align}
+\mathbf{G}:&\mathbb{R}^{2n}\mapsto\mathbb{R}^{2n}\\
+\mathbf{G}\left(\q,\p\right)&=\left(\frac{\partial H}{\partial \p},-\frac{\partial H}{\partial \q}\right)\,,
+\end{align}
+cada ponto do espaço de fases caracteriza o estado do sistema e quando há evolução temporal no sistema, o ponto que representava esse estado desloca-se no espaço de fases e sua trajetória é denominada \textit{órbita} ou \textit{caminho de fase}.
+
+Considere a transformação canônica
+\begin{displaymath}
+\mathcal{G}\bz=\Z\left(\bz,t\right)=\bz+\mathbf{G}t\,,
+\end{displaymath}
+cuja variação no tempo é infinitesimal e portanto termos de ordem maior são desprezados. Agora tomando um elemento de volume no espaço de fases como
+\begin{align}
+dV=dq^1dq^2\cdots dq^sdp_1dp_2\cdots dp_s\equiv dz^1\cdots dz^{2s}\,,
+\end{align} seja $\Gamma(t)$ uma região no espaço de fases no instante $t$ e $\Gamma_0=\Gamma(0)$. A evolução do sistema $\mathbf{z}$ gera um fluxo hamiltoniano no espaço de fases e uma região é distorcida, a transformação $\mathcal{G}$ na região provoca uma alteração no formato da região
+\begin{align}\label{eq:integrar1}
+\mathcal{G}\Gamma_0=\Gamma(t)
+\end{align}
+%figura Liouville
+Seja $V_0$ o volume no tempo inicial, podemos calcular $V(t)$ diretamente da integração da \ref{eq:integrar1},
+\begin{align}
+\mathcal{G}\int\limits_{\Gamma_0}dV=\int\limits_{\Gamma(t)}d\tilde{V}=V(t)
+\end{align}
+da equação acima devemos obter, a partir da fórmula de mudança de variáveis:
+\begin{align*}
+\int\limits_{\Gamma(t)}dV=\int\limits_{\Gamma_0}\left|\parcial{\Z}{\bz}{}\right|dV\,,
+\end{align*}
+ou seja,
+\begin{align}
+V(t)&=\int\limits_{\Gamma_0}\det\left(\mathbb{1}+\frac{\partial \mathbf{G}}{\partial \bz}t\right)dV\label{eq:voldetliouville}
+\end{align}
+segue que
+\begin{align*}
+\det\left(\mathbf{1}+\frac{\partial \mathbf{G}}{\partial \bz}t\right)=\varepsilon^{i_1i_2\cdots i_n}\prod_{n}\left(\delta^{i_1i_n}+\frac{\partial G^{i_1}}{\partial z^{i_n}}t\right)=1+t\tr \frac{\partial \mathbf{G}}{\partial \bz}+\order{t}{2}\,,
+\end{align*}
+reescrevendo a \ref{eq:voldetliouville} em termos da expansão do determinante com $\order{t}{2}=0$
+\begin{align}
+V(t)=\int\limits_{\Gamma_0}1+t\tr\frac{\partial \mathbf{G}}{\partial \bz}~dV=\int\limits_{\Gamma_0} 1+t\bm{\nabla}\cdot \mathbf{G}~dV
+\end{align}
+tomamos a taxa de variação do volume derivando sob o sinal de integração
+\begin{align}
+\frac{dV}{dt}=\frac{\partial }{\partial t}\int\limits_{\Gamma_0}1+t\bm{\nabla}\cdot \mathbf{G}~dV=\int\limits_{\Gamma_0}\bm{\nabla}\cdot \mathbf{G}~dV\,,
+\end{align}
+têm-se que o divergente do vetor gerador $\mathbf{G}$
+\begin{displaymath}
+\bm{\nabla}\cdot \mathbf{G}=\frac{\partial \mathbf{E}}{\partial \q}+\frac{\partial \mathbf{F}}{\partial \p}\,,
+\end{displaymath}
+é pela definição de $\G$
+\begin{displaymath}
+\bm{\nabla}\cdot \mathbf{G}=\frac{\partial^2H}{\partial \p\partial \q}-\frac{\partial^2H}{\partial \q\partial \p}=0
+\end{displaymath}
+portanto
+\begin{align}
+\frac{dV}{dt}=0
+\end{align}
+o volume é preservado no espaço de fases. Esse é o Teorema de Liouville, ele afirma que o fluxo da hamiltoniana no espaço de fases preserva o volume, como um fluido incompressível. Essa é uma das integrais invariantes do espaço de fases que discutiremos mais adiante.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.8]{liouville}
+	\caption{Teorema de Liouville - O volume da região $\Gamma_0$ é invariante ao fluxo hamiltoniano e é igual a $\Gamma(t)$. \cite{liouville}}
+	\label{fig:liouville}
+\end{figure}
+%\subsection{Teorema da Recorrência de Poincaré }
+
+%\subsection{Evolução Como Transformação Canônica}\label{subsec22}
+%
+%As equações de Hamilton possuem a forma
+%\begin{displaymath}
+%\dot{\Z}=\bomega\frac{\partial \tilde{H}}{\partial \Z}\,,
+%\end{displaymath}
+%se tomarmos $\Z=\mathbf{f}(\bz,t)$, definimos quantidade $\bkappa$ é definida a partir da condição
+%\begin{align}
+%\mathbf{f}\left(\bkappa,0\right)&=\bz
+%\end{align}
+%de onde é tirado que
+%\begin{align}
+%\bkappa=\bkappa(\bz)
+%\end{align}
+%ou seja, $\bkappa$ é escolhida de forma que a trajetória no instante $t=0$ passa pelas coordenadas $\kappa^i$. Comparando cada componente de $\mathbf{f}$ como um mapeamento transitivo entre $\left(\bz,t\right)$ e $\left(\Z,t\right)$, verificando-se que o parênteses de Poisson de $\mathbf{f}$ em relação à $\bz$ é
+%\begin{align}\label{eq:canontempo}
+%\left[f^i,f^j\right]_{\bz}=\omega^{ij}\,,
+%\end{align}
+%se $\mathbf{f}$ é a transformação de evolução de um sistema físico, a \ref{eq:canontempo} mostra que a transformação de evolução é uma transformação canônica univalente com dependência temporal.
+%
+%Denotando os parênteses como $W^{ij}$
+%\begin{align}
+%W^{ij}=\left[f^i\left(,t\right)\right]
+%\end{align}
+%obtemos diferenciando em relação ao tempo
+%\begin{align}
+%\frac{\partial W^{ij}}{\partial t}=\omega^{ik}\frac{\partial^2\tilde{H}}{\partial Z^k\partial Z^l}W^{lj}-\omega^{jk}\frac{\partial^2 \tilde{H}}{\partial Z^{k}\partial Z^{l}}W^{li}\equiv 
+%\end{align}
+%a partir da condição $\mathbf{f}\left(\mathbf{z},0\right)=\bz$, obtemos $W^{ij}(0)=\omega^{ij}$ e a solução com essas condições iniciais $W^{ij}(t)=\omega^{ij}$.
+%
+%Um sistema dinâmico com hamiltoniana $H$
+%\begin{align}
+%\dot{\Z}=\bomega\frac{\partial H}{\partial \Z}
+%\end{align}
+\section{Método de Hamilton-Jacobi}\label{sec3}
+\subsection{Equação de Hamilton-Jacobi}\label{subsec31}
+
+A ação pode ser considerada função das coordenadas e do tempo como já havíamos comentado anteriormente. Para transformações que dependam explicitamente do tempo a lei de transformação é não trivial, sua função geradora depende de um parâmetro a mais (o tempo). Podemos encontrar uma função geradora que simplifique a hamiltoniana transformada, ou seja, encontrar uma transformação canônica que simplifique as equações de movimento de um sistema físico cuja hamiltoniana é $H$. Partindo da \ref{eq:actionhamilton} obtemos
+\begin{align}\label{eq:hamiltonjacob1}
+\frac{\partial S}{\partial t}+H\left(\q,\p,t\right)=0
+\end{align}
+da mesma expressão obtém-se
+\begin{align}\label{eq:hamiltonjacob2}
+\frac{\partial S}{\partial \q}=\p
+\end{align}
+dessa forma podemos reescrever \ref{eq:hamiltonjacob1} como função apenas de $\q$ e $t$
+\begin{align}\label{eq:hamiltonjacob3}
+\frac{\partial S}{\partial t}+H\left(\q,\frac{\partial S}{\partial \q},t\right)=0
+\end{align}
+a \ref{eq:hamiltonjacob3} é uma equação diferencial parcial de primeira chamada \textit{Equação de Hamilton-Jacobi}. O método de Hamilton-Jacobi é, assim como as equações de Lagrange e de Hamilton, as equações de Hamilton-Jacobi constituem a base de um novo método de integração das equações de movimento.
+
+Toda EDP de primeira ordem possui um conjunto solução que depende de uma função arbitrária, essas soluções são chamadas \textit{integrais gerais da equação}. Um sistema com $s$ graus de liberdade deve possuir integral completa contendo $s+1$ constantes arbitrárias.
+
+Nas equações de Hamilton-Jacobi, a integral completa é uma solução não singular $S\left(q^1,\cdots,q^s,\alpha^1,\cdots,\alpha^s,t\right)$ tal que \begin{align*}
+\det \frac{\partial^2 S}{\partial q^i\partial \alpha^j}\neq 0\,,
+\end{align*}
+onde $\alpha^i$ são constantes arbitrárias, só há dependência de $S$ na equação a partir de suas derivadas e a integral completa das equações deve possuir s+1 constantes arbitrárias. Devido ao fato de as equações possuírem dependência de $S$ através de suas derivadas, segue que a integral completa da equação de Hamilton-Jacobi é
+\begin{align}\label{eq:hamiltonjacob4}
+S=f\left(t,\q,\bm{\alpha}\right)+A\equiv f\left(t,q^1,\cdots,q^s,\alpha^1,\cdots,\alpha^s\right)+A\,,
+\end{align}
+as $s+1$ constantes são $\alpha_1,\cdots,\alpha_s,A$.
+
+\subsection{Solução da Equação  de Hamilton-Jacobi}\label{subsec32}
+
+Antes de procurar uma solução para a equação de Hamilton-Jacobi, devemos verificar a relação entre a integral completa da equação de Hamilton-Jacobi e a solução das equações de movimento. Efetuamos uma transformação canônica univalente cuja função geradora é $f\left(t,q^i,\alpha_i\right)$ obtemos a partir das equações de Hamilton
+\begin{align}\label{eq:solhj1}
+p^i=\frac{\partial f}{\partial q^i}&&\beta^i=\frac{\partial f}{\partial \alpha^i}&&H'=H+\frac{\partial f}{\partial t}\,,
+\end{align}
+desde que $f$ satisfaça as equações de Hamilton-Jacobi, então
+\begin{align}\label{eq:solhj2}
+H'=H+\frac{\partial S}{\partial t}=0
+\end{align}
+e
+\begin{align*}
+%\label{eq:solhj3}
+-\frac{\partial H'}{\partial \beta^i}=0&&\frac{\partial H'}{\partial \alpha^i}=0\,,
+\end{align*}
+daí vem o fato de que essas quantidades são constantes e podemos expressar as coordenadas em termos das $2s$ constantes $\alpha$ e $\beta$.
+
+A solução do problema das equações de movimento de um sistema mecânico através do Método de Hamilton-Jacobi pode ser encontrada resolvendo as equações de Hamilton-Jacobi, primeiro escrevemos as equações e encontramos sua integral completa, diferenciamos a integral completa em relação às constantes arbitrárias para obter
+\begin{align}\label{eq:solhj4}
+\frac{\partial S}{\partial \balpha}=\bbeta
+\end{align}
+cujas soluções dão $\q=\q\left(t,\balpha\right)$, e o momento através da equação
+\begin{align}\label{eq:solhj5}
+\p=\frac{\partial S}{\partial \q}\,.
+\end{align}
+
+Para sistemas fechados, onde $H$ não possui dependência explicita com o tempo a integral completa da equação de Hamilton-Jacobi assume a forma
+\begin{align}\label{eq:solhj6}
+S=S_0(\q)-Et
+\end{align}
+substituindo nas equações
+\begin{align}\label{eq:solhj7}
+E=H\left(\q,\frac{\partial S_0}{\partial \q}\right)\,.
+\end{align}
+
+\subsection{Separação de Variáveis}\label{subsec33}
+Podemos utilizar o método da separação de variáveis para encontrar a integral completa da equação de Hamilton-Jacobi, para isso suponha o caso onde a coordenada $q^1$ e sua derivada correspondente $\frac{\partial S}{\partial q^1}$ apareçam na equação de Hamilton-Jacobi apenas como uma combinação $\phi\left(q^1,\frac{\partial S}{\partial q^1}\right)$, a equação de Hamilton-Jacobi apresenta-se na forma
+\begin{align}\label{eq:sepvar1}
+\varPhi\left\{q^i,t,\frac{\partial S}{\partial q^i},\frac{\partial S}{\partial t},\phi\left(q^1,\frac{\partial S}{\partial q^1}\right)\right\}=0
+\end{align} 
+onde $i\neq 1$. Suponha então que a solução apresente-se como uma combinação (Separação de variáveis na forma de soma)
+\begin{align}\label{eq:sepvar2}
+S=S'\left(q^i,t\right)+S_1\left(q^1\right)\,,
+\end{align}
+substituindo o candidato a solução \ref{eq:sepvar2} em \ref{eq:sepvar1}, obtemos
+\begin{align}\label{eq:sepvar3}
+\varPhi\left\{q^i,t,\frac{\partial S'}{\partial q^i},\frac{\partial S'}{\partial t},\phi\left(q^1,\frac{dS_1}{dq^1}\right)\right\}=0\,.
+\end{align}
+Suponha que a solução \ref{eq:sepvar2} seja conhecida, se substituirmos seu valor na equação \ref{eq:sepvar3}, para cada valor de $q^1$ essa equação torna-se uma identidade particularmente válida para cada um dos valores arbitrários de $q^1$. Uma variação em $q^1$ provoca apenas variação no valor de $\phi$, portanto obtemos um conjunto de equações
+\begin{align}
+\phi\left(q^1,\frac{dS_1}{dq^1}\right)&=\alpha^1\label{eq:sepvar4}\\
+\varPhi\left\{q^i,t,\frac{\partial S'}{\partial q^i},\frac{\partial S'}{\partial t},\alpha^1\right\}&=0\label{eq:sepvar5}\,,
+\end{align}
+assim como na seção anterior, o momento $\alpha^1$ é uma constante arbitrária. Encontramos $S_1$ através da integração de \ref{eq:sepvar4} que é uma equação diferencial ordinária de primeira ordem. A EDP remanescente envolve as demais variáveis, podemos repetir o procedimento sucessivamente (se possível) separando todas $s$ variáveis e o tempo $t$. Para sistemas fechados (que não dependem explicitamente do tempo) precisamos separa apenas as coordenadas e pela \ref{eq:solhj6}, a separação de variáveis nos leva à
+\begin{align}\label{eq:sepvar6}
+S=\sum_{n}S_{n}\left(q^n;\alpha^1,\cdots,\alpha^s\right)-\mathcal{E}\left(\alpha^1,\cdots,\alpha^s\right)
+\end{align}
+cada $S_n$ depende apenas de uma coordenada, a função $\mathcal{E}$ é arbitrária e possui dependência das s constantes $\alpha^i$ é obtida substituindo a soma em \ref{eq:sepvar6} por $S_0$.
+
+Caso $q^1$ seja uma variável cíclica não aparecerá explicitamente na Hamiltoniana e nem na equação de Hamilton-Jacobi e a função $\phi\left(q^1,\partial^1S\right)$ se reduz a
+$\frac{\partial S}{\partial q^1}$ e obtemos
+\begin{align}
+S_1=S'(q^i,t)+\alpha^1q^1=S'(q^i,t)+\frac{\partial S_1}{\partial q^1}q^1\,,
+\end{align}
+a constante $\alpha^1$ é o momento $p^1$ que deve ser constante ao longo do fluxo hamiltoniano pelo fato da variável ser cíclica.
+
+Se tomarmos a Hamiltoniana de uma partícula livre unidimensional
+\begin{displaymath}
+H=\frac{p^2}{2m}\,,
+\end{displaymath}
+substituindo na equação de Hamilton-Jacobi
+\begin{displaymath}
+\frac{p^2}{2m}=\frac{\partial S}{\partial t}\,,
+\end{displaymath}
+tendo em mãos que $p=\frac{\partial S}{\partial q}$, teremos
+\begin{align}\label{eq:sepvar7}
+\frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2-\frac{\partial S}{\partial t}=0\,.
+\end{align}
+Realizando separação de variáveis a integral completa pode ser obtida a partir de
+\begin{align}\label{eq:sepvar8}
+S=S_0\left(q\right)+E(t)\,,
+\end{align}
+reescrevemos a \ref{eq:sepvar7} em termos do candidato a solução
+\begin{align}\label{eq:sepvar9}
+\frac{1}{2m}\left(\frac{dS_0}{dq}\right)^2=-\frac{dE}{dt}\,.
+\end{align}
+O formato da equação acima sugere que se fixarmos $t$ não variar $q$ no lado esquerdo da igualdade pois uma alteração em um dos lados força ao outro lado uma variação, assumimos então que ambos os lados da equação são iguais a uma constante arbitrária positiva e o caso se reduz a um conjunto de duas EDOS de primeira ordem
+\begin{align*}
+\frac{dS_0}{dq}&=\sqrt{2m\alpha}\\
+\frac{dE}{dt}&=-\alpha\,,
+\end{align*}
+portanto,
+\begin{align*}
+S_0&=\sqrt{2m\alpha}q+c_1\\
+E&=-\alpha t+c_2
+\end{align*}
+as duas constantes de integração são aditivas e as soluções são invariantes à variação nessas constantes que podem ser desprezadas. Obtemos então a integral completa da equação
+\begin{align}
+S=\sqrt{2m\alpha}q-\alpha t
+\end{align}
+obtemos a partir de \ref{eq:solhj4} e de \ref{eq:solhj5}:
+\begin{align*}
+\beta&=\sqrt{\frac{m}{2\alpha}}-t\\
+p_0&=\sqrt{2m\alpha}
+\end{align*}
+que são constantes, reescrevendo em termos de $q$ vem
+\begin{align*}
+q=\sqrt{\frac{2\alpha}{m}}\beta+\frac{p_0}{m}t\equiv q_0+\dot{q}_0t
+\end{align*}
+que é a solução do problema da partícula livre.
+
+O método de Hamilton-Jacobi é o tratamento mais geral e poderoso para se encontrar as equações de movimento\cite{landau2000mechanics}, necessitamos apenas conhecer bem o sistema de coordenadas escolhido. Para qualquer sistema de coordenadas ortogonais, a Hamiltoniana deve ter a forma
+\begin{align*}
+H=\frac{1}{2m}\left(\frac{\left(p^i\right)^2}{g^{ij}}\delta^{ij}\right)+U(q^i)\,,
+\end{align*}
+onde $g^{ij}\delta^{ij}$ são os elementos diagonais do tensor métrico\cite{arfken1999mathematical}. As variáveis para essa hamiltoniana podem ser separadas se o potencial tiver a forma
+\begin{align*}
+U=\frac{c_i(q^i)}{g^{ii}}\,,
+\end{align*}
+com $c_i$ sendo funções arbitrárias.
+
+
+\section{Integrais Invariantes}\label{sec4}
+%Assim como os métodos discutidos anteriormente a teoria das integrais invariantes é utilizada
+%\subsection{Integral Invariante de Poincaré-Cartan}\label{subsec41}
+
+Considere um espaço euclidiano $\mathbb{R}^{2s+1}$ parametrizado pelas coordenadas $\left(\bz,t\right)$, com $\bz=\left(q^1,\cdots,q^s,p_1,\cdots,p_s\right)$. Seja $\mathcal{T}$ uma superfície cilíndrica bidimensional definido nesse espaço, chamaremos essa superfície de \textit{tubo de vórtices}. Seja $\beta, \alpha,\alpha\subset [0,l]$ as coordenadas de um sistema de coordenadas definido sobre $\mathcal{T}$, os pontos sobre a superfície possuem coordenadas $\beta,\alpha$, podemos definir equações paramétricas que definem $\mathcal{T}$ nessa região
+\begin{align}\label{eq:poincart1}
+\mathcal{T}:\begin{cases}
+\bz=\bz\left(\beta,\alpha\right)\\
+t=t\left(\beta,\alpha\right)
+\end{cases}\,.
+\end{align}
+
+Define-se, por construção $t\left(\beta,0\right)=t\left(\beta,l\right)$ e $\bz\left(
+\beta,0\right)=\bz\left(\beta,l\right)$ e definimos uma curva paramétrica $\mathcal{C}$ sobre $\mathcal{T}$ que pode ser descrita pela equação $\beta=\beta\left(\alpha\right)$,
+\begin{align}\label{eq:poincart2}
+\mathcal{C}:\begin{cases}
+\bz=\bz\left(\alpha\right)\\
+t=t\left(\alpha\right)
+\end{cases}\,.
+\end{align}
+\begin{figure}[h!]
+	\centering
+\end{figure}
+
+Considere a equação diferencial
+\begin{align}\label{eq:poincart3}
+\dot{\bz}=\Z\,,
+\end{align}
+ou equivalentemente
+\begin{align}\label{eq:poincart4}
+\dot{q}^i&=Q^i\equiv \frac{\partial H}{\partial p_i}\\
+\dot{p}_i&=P_i\equiv -\frac{\partial H}{\partial q^i}\,,
+\end{align}
+estamos interessados na família de superfícies formadas pelas soluções dessas equações diferenciais.
+
+Suponha que a solução geral para \ref{eq:poincart3}, $$\bz\left(t,\bkappa\right), \bz\left(0,\bkappa\right)=\bkappa\,$$ seja conhecida e defina $\bkappa=\mathbf{f}\left(\alpha\right), t=0$ como a parametrização de uma curva regular e fechada $\mathcal{C}\subset \mathcal{T}$.
+
+Podemos tomar $t$ como uma das coordenadas da superfície do tubo formado pelas soluções da \ref{eq:poincart3}, portanto as novas equações paramétricas serão
+\begin{align}\label{eq:poincart5}
+\mathcal{T}:\begin{cases}
+\bz=\bz\left(t,\alpha\right)\\
+t=t
+\end{cases}\,,
+\end{align}
+novamente por construção $\bz\left(t,0\right)=\bz\left(t,l\right)$ e para cada $\alpha=\alpha_0$ constante a curva $\bz\left(t,\alpha_0\right)$ representa uma solução da equação \ref{eq:poincart3}.
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=.8]{vortex}
+\caption{Tubo de vórtices - figura retirada de \cite{arnold2013mathematical}}
+\end{figure}
+\subsection{Integral de Linha de Um Campo Vetorial}\label{subsec42}
+
+Seja $$\mathbf{F}:\mathbb{R}^{2s+1}\mapsto\mathbb{R}^{2s+1}\,,$$ um campo vetorial definido no espaço de fases estendido $\mathbb{R}^{2s}\times \mathbb{R}=\mathbb{R}^{2s+1}$. Seja $\mathcal{C}$ uma curva orientada definida em $\mathbb{R}^{2s+1}$ cujo parametrização é $\bz=\bz(\gamma)$ vetor tangente é dado por
+\begin{align}\label{eq:intlinha1}
+\mathbf{T}=\frac{1}{\|\bz'(\gamma)\|}\frac{d\bz}{d\gamma}\,,
+\end{align}\label{eq:intlinha2}
+se dividirmos a curva em n-partições, somarmos a projeção do campo no vetor tangente de cada partição obtemos
+\begin{align}
+C\approx \sum_{i=1}^{N}\bF\cdot \bT\Delta s_i=\sum_{i=1}^{N}\bz\cdot \bT_i\left\|\frac{d\bz}{d\gamma}\right\|\Delta \gamma_i
+\end{align}\label{eq:intlinha3}
+tornando as partições cada vez menores obtemos
+\begin{align}\label{eq:intlinha4}
+C=\lim_{\|\wp\|\to 0}\sum_{i=1}^{N}\F\cdot \bT\Delta s_i=\int\limits_{\calC}\bz\cdot \mathbf{T}ds\equiv \int\limits_{\calC}\F\cdot d\bz\,,
+\end{align}
+ou seja
+\begin{align}\label{eq:intlinha5}
+\int\limits_{\calC}\bF\cdot d\bz=\int\limits_{\gamma_1}^{\gamma_2}~F_1\frac{dq^i}{d\gamma}+F^2\frac{dp_i}{d\gamma}+F_3\frac{dt}{d\gamma}~d\gamma\,.
+\end{align}
+
+Se $\calC$ é uma curva fechada, a integral \ref{eq:intlinha4} chama-se circulação do campo e é denotada por
+\begin{align}\label{eq:intlinha6}
+\oint\limits_{\calC}\bF\cdot d\bz\,.
+\end{align}
+
+\subsection{Integral Invariante de Poincaré-Cartan}\label{subsec43}
+
+Seja $\mathcal{C}:t=t\left(\alpha\right)$ uma curva fechada no tubo de vórtices definido em \ref{eq:poincart5}, se o valor da integral independe do contorno escolhido no tubo essa integral é dita \textit{integral invariante de primeira ordem}. Se fixarmos $t$ e definirmos um contorno fechado sobre $t$ fixo, essa curva será composta por estados simultâneos do tubo
+\begin{align}\label{eq:intinvariu1}
+\oint\limits_{\calC}\bF\cdot d\bz=\oint\limits_{\calC}v_idq^i+u^idp_i\,,
+\end{align}
+essa integral é dita uma integral invariante universal.
+
+O caso de interesse é o caso particular em que $\bF$ é ortogonal a todos os eixos $p$, esse campo é dado pela expressão
+\begin{align}\label{eq:intinvariu2}
+\bF\left(\bz\right)=\left(\p,0,-H\left(\bz\right)\right)\,,
+\end{align}
+se $H$ é a hamiltoniana do sistema, a integral de linha torna-se
+\begin{align}\label{eq:intinvariu3}
+\int\limits_{\calC}\p d\q-Hdt\,,
+\end{align}
+que pode ser identificada como a ação hamiltoniana definida em \ref{eq:actionhamiltonn} caso $\calC$ seja uma trajetória de \ref{eq:poincart4}. Para curvas que podem ser descritas parametricamente a partir do parâmetro $t\in\left[t_1,t_2\right]$, a integral assume a forma
+\begin{align}\label{eq:intinvariu5}
+S=\int\limits_{t_1}^{t_2}dt\left(\p\dot{\q}-H\right)
+\end{align}
+para os casos onde a curva é fechada a integral
+\begin{align}\label{eq:intinvariu6}
+I=\oint\limits_{\calC}\p d\q -Hdt
+\end{align}
+é dita \textit{integral invariante de Poincaré-Cartan} e ao contrário do caso anterior, essa curva não é uma trajetória permitida para o sistema. Para curvas ao longo de um $t$ fixo, a integral reduz-se a
+\begin{align}
+I_1=\oint\limits_{\calC}\p d\q
+\end{align}
+e é dita \textit{integral invariante de Poincaré}.
+
+Se $\calC:t(\alpha)$ é a parametrização da curva no sistema de coordenadas definido sobre $\calT$, a integral de Poincaré-Cartan torna-se uma integral definida
+\begin{align}\label{eq:intinvariu7}
+I=\int\limits_{0}^{l}d\alpha\left(\p(\alpha)\frac{d\q}{d\alpha}-H(\bz(\alpha))\frac{dt}{d\alpha}\right)\,.
+\end{align}
+
+Uma integral de linha de um campo vetorial calculada ao longo de diferentes curvas reduz-se à ação hamiltoniana, ou à integral de Poincaré-Cartan, ou à integral de Poincaré. A integral de Poincaré-Cartan depende da escolha do contorno, no entanto, observamos que seu valor independe da escolha do contorno escolhido, se houver uma deformação no contorno.
+
+\subsection{Invariância da Integral de Poincaré-Cartan}\label{subsec44}
+
+Seja 
+\begin{align}\label{eq:iintpoincart1}
+\dot{\q}=\Q\left(\bz\right)&&\dot{\p}=\PP\left(\bz\right)
+\end{align}
+o sistema considerado anteriormente e $\bz\left(t,\alpha\right)$ uma família uniparamétrica de soluções que constituem um tubo, tal que $\alpha\subset [0,l]$ e $\bz\left(t,0\right)=\bz\left(t,l\right)$, então as seguintes afirmações são válidas:
+\begin{itemize}
+	\item O sistema equivalente é $$\Q=\frac{\partial H}{\partial \p},~~~~~~~~~~~~~~~\PP=-\frac{\partial H}{\partial \q}$$
+	\item Existe uma hamiltoniana que torna a integral de Poincaré-Cartan invariante. $$I=\oint\limits_{\calC}\p d\q-Hdt$$
+\end{itemize}
+
+Se o sistema \ref{eq:iintpoincart1} é em questão hamiltoniano, observando as propriedades da ação hamiltoniana, a invariância de $I$ é uma consequência natural das propriedades da ação hamiltoniana durante a passagem entre duas trajetórias. Para dois contornos diferentes (duas soluções distintas) $\calC_1,\calC_2$, escrevemos a integral de linha ao longo da solução do sistema
+\begin{align}\label{eq:iintpoincart2}
+S_H(\alpha)=\int\limits_{t_1}^{t_2}dt\left(\p\frac{\partial \q(t,\alpha)}{\partial t}-H(\bz(t,\alpha))\right)\,.
+\end{align}
+
+A expressão acima descreve a variação da ação hamiltoniana durante a passagem de uma trajetória para a outra, verifica-se que como $\alpha=0$ e $\alpha=l$ são correspondentes à mesma trajetória, então
+\begin{align}\label{eq:iintpoincart3}
+S_H(0)=S_H(l)
+\end{align}
+então
+\begin{align}\label{eq:iintpoincart4}
+\int\limits_{0}^{l}\frac{dS_H}{d\alpha}d\alpha=0\,.
+\end{align}
+Derivamos sob sinal de integração
+\begin{align}
+\frac{dS_H}{d\alpha}&=\frac{d}{d\alpha}\int\limits_{t_1(\alpha)}^{t_2(\alpha)}dt\left(\p\frac{\partial \q}{\partial t}-H\right)\label{eq:iintpoincart5}\\
+&=\int\limits_{t_1}^{t_2}d\left(\frac{dt}{d\alpha}\right)\left(\p\frac{\partial \q}{\partial t}-H\right)+dt\left(\frac{\partial \p}{\partial \alpha}\frac{\partial \q}{\partial t}+\p\frac{\partial }{\partial \alpha}\left(\frac{\partial \q}{\partial t}\right)-\frac{\partial H}{\partial \alpha}\right)\,,\label{eq:iintpoincart6}
+\end{align}
+e finalmente
+\begin{align}
+\frac{dS_H}{d\alpha}&=\left.\left(\p\frac{\partial \q}{\partial t}-H\right)\frac{dt}{d\alpha}\right|_{t_1}^{t_2}+\int\limits_{t_1}^{t_2}\left(\frac{\partial \p}{\partial \alpha}\frac{\partial \q}{\partial t}+\p\frac{\partial^2\q}{\partial \alpha\partial t}-\frac{\partial H}{\partial \p}\frac{\partial \p}{\partial \alpha}-\frac{\partial H}{\partial \q}\frac{\partial \q}{\partial \alpha}\right)dt\label{eq:iintpoincart7}\\
+&=\left[\p\dot{\q}\frac{dt}{d\alpha}-H\frac{dt}{d\alpha}\right]_{t_1}^{t_2}+\int\limits_{t_1}^{t_2}\left[\frac{\partial \p}{\partial \alpha}\cancelto{0}{\left(\dot{\p}-\frac{\partial H}{\partial \p}\right)}-\frac{\partial \q}{\partial \alpha}\cancelto{0}{\left(\dot{\p}+\frac{\partial H}{\partial \q}\right)}\right]dt\label{eq:iintpoincart8}\\
+&=\left[\p\dot{\q}\frac{dt}{d\alpha}-H\frac{dt}{d\alpha}\right]_{t_1}^{t_2}\label{eq:iintpoincart9}
+\end{align}
+a segunda integral em \ref{eq:iintpoincart8} se anula, ela também aparece na integração por partes. Substituindo a \ref{eq:iintpoincart9} em \ref{eq:iintpoincart4} verificamos que
+\begin{align}\label{eq:iintpoincart10}
+\int\limits_{0}^{l}\frac{dS_H}{d\alpha}d\alpha=\int\limits_{0}^{l}\left[\p\dot{\q}\frac{dt}{d\alpha}-H\frac{dt}{d\alpha}\right]_{t_1}^{t_2}d\alpha=0
+\end{align}
+é a integral de Poincaré-Cartan
+\begin{align}\label{eq:iintpoincart11}
+\int\limits_{0}^{l}\left[\p\dot{\q}\frac{dt}{d\alpha}-H\frac{dt}{d\alpha}\right]_{t_1}^{t_2}d\alpha=\int\limits_{0}^{l}\left[\p \frac{d\q}{d\alpha}-H\frac{dt}{d\alpha}\right]_{t_1}^{t_2}d\alpha
+\end{align}
+então dos resultados acima obtemos
+\begin{align}
+\int\limits_{0}^{l} \left(\p\frac{d\q}{d\alpha}-H\frac{dt_1}{d\alpha}\right)d\alpha&=\int\limits_{0}^{l}\left(\p \frac{d\q}{d\alpha}-H\frac{dt_2}{d\alpha}\right)d\alpha\label{eq:iintpoincart12}\\
+\oint\limits_{\calC_1}\p d\q-Hdt&=\oint\limits_{\calC_2}\p d\q -Hdt\,,\label{eq:iintpoincart13}
+\end{align}
+a integral de Poincaré-Cartan independe da escolha do caminho fechado sobre o tubo de vórtices.
+Essa afirmação poderia ter sido verificada diretamente a partir do Lema de Stokes, que afirma que a circulação de um campo ao longo de um tubo de vórtices.
+\begin{align}
+\oint\limits_{\calC_1}\omega^1-\oint\limits_{\calC_2}\omega^1=\int\limits_{\partial \calC}\omega^1=\int\limits_{\calC}d\omega^1\,,
+\end{align}
+o valor de $d\omega^1$ em qualquer vetores tangente ao tubo se anula
+\begin{align}
+\oint\limits_{\calC_1}\omega^1-\oint\limits_{\calC_2}\omega^1=0\,.
+\end{align}
+Se a \textit{1-forma} correspondente é $\omega^1=\p d\q-Hdt$, então obtemos o mesmo resultado que em \ref{eq:iintpoincart13}.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.8]{poincart}
+	\caption{A integral de Poincaré-Cartan independe da curva escolhida sob o tubo de vórtices - \cite{arnold2013mathematical}}
+\end{figure}
+
+Agora para alguma função H (hamiltoniana do sistema) independentemente do caminho $\calC\subset \calT$, devido à invariância da integral de Poincaré-Cartan terão o mesmo valor. Escolha um contorno arbitrário, fechado, $\calC_i:t_i(\alpha)$ na vizinhança de uma outra curva $\calC: t(\alpha)$, a variação de $t$ é denotada por $\delta t(\alpha)=t_i(\alpha)-t(\alpha)$, como verificamos anteriormente $I$ independe do contorno escolhido e portanto devemos ter
+\begin{align}\label{eq:iintpoincart14}
+\delta I=\oint\limits_{\calC_i}\p d\q-Hdt-\oint\limits_{\calC}\p d\q-Hdt=0\,,
+\end{align}
+a variação da integral de Poincaré-Cartan particularmente se anula. Essa variação pode ser encontrada diretamente a partir de uma expansão de $I$
+\begin{align}\label{eq:iintpoincart15}
+\delta I&=I[t+\delta t]-I[t]=\int\limits_{0}^{l}d\alpha\left(\delta \p\frac{\partial \q}{\partial \alpha}+\p\frac{\partial \delta \q}{\partial \alpha}-\delta H\frac{dt}{d\alpha}-H\frac{d\delta t}{d\alpha}\right)\\
+%segunda linha
+&=\int\limits_{0}^{l}d\alpha\left[\dot{\p}\frac{\partial \q}{\partial \alpha}\delta t+\p\frac{\partial \dot{\q}}{\partial \alpha}\delta t-\left(\frac{\partial H}{\partial \q}\dot{\q}\frac{dt}{d\alpha}+\frac{\partial H}{\partial \p}\dot{\p}\frac{dt}{d\alpha}\delta t-H\frac{d\delta t}{d\alpha}\right)\right]\\
+&=\int\limits_{0}^{l}d\alpha\left[\frac{\partial \q}{\partial \alpha}\left(\dot{\p}+\frac{\partial H}{\partial \q}\right)+\frac{\partial \p}{\partial \alpha}\left(\frac{\partial H}{\partial \p}-\dot{\q}\right)\right]\delta t=0\,.
+\end{align}
+A expressão acima é válida para qualquer $\delta t$ arbitrário e ainda implica nas equações de Hamilton. Esse resultado significa que para casos particulares, dada a integral de Poincaré-Cartan, existe um único sistema de equações diferenciais que torna essa integral invariante.
+
+\subsection{Integral Invariante de Poincaré}\label{subsec45}
+
+Seja $\calC_s\subset \calT$ uma curva fechada formada por pontos simultâneos do sistema. A integral de Poincaré-Cartan $I$ se reduz a
+\begin{align}\label{eq:intpoin1}
+I_s=\oint\limits_{\calC_s}\p d\q-H\cancelto{0}{dt}\,.
+\end{align}
+
+Essa integral é denominada integral invariante de Poincaré. O contorno de eventos simultâneos são formados pela parametrização $\bz_0=\bz\left(t_0,\alpha\right)$. Podemos expressar $I_s$ como
+\begin{align}\label{eq:intpoin2}
+I_s=\int\limits_{0}^{l}\p_0\frac{\partial \q_0}{\partial \alpha}d\alpha\,,
+\end{align}
+essa integral possui propriedades similares à integral de Poincaré-Cartan, porém devido ao fato de $H$ não aparecer explicitamente nas expressões, essa integral é invariante para qualquer hamiltoniana, daí chamam essa integral de invariante universal.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[scale=.8]{poincareinvariant}
+    \caption{Hiperplanos simultâneos no tubo de vórtices - \cite{arnold2013mathematical}}
+\end{figure}
+
+Pelo Teorema de Stokes
+\begin{align}\label{eq:intpoin3}
+\oint\limits_{\partial \Gamma}\omega^1=\iint\limits_{\Gamma}d\omega^1
+\end{align}
+a integral de uma 1-forma, $\omega^1=\p d\q$, sobre uma curva fechada é igual à integral de $d\omega^1=d\p\wedge d\q$ sobre a superfície limitada por essa curva, então,
+\begin{align}\label{eq:intpoin4}
+\oint\limits_{\partial\Gamma}\p d\p=\iint\limits_{\Gamma}d\p\wedge d\q
+\end{align}
+a integral nos dá a área limitada por $\partial \Gamma$. Munido do Teorema de Stokes, a integral \ref{eq:intpoin2} nos dá a área limitada pelo curva $\partial \Gamma=\calC_s$,
+\begin{align}\label{eq:intpoin5}
+A_s=\int\limits_{0}^{l}\p\frac{\partial \q}{\partial \alpha}d\alpha\,,
+\end{align}
+verifica-se para qualquer instante $t=t_i$, que a integral de Poincaré representa a soma das áreas limitadas pelas curvas
+\begin{align}\label{eq:intpoin6}
+I=\oint\limits_{\calC}\p d\q=\sum A_i\,.
+\end{align}
+
+O desenvolvimento do sistema, como verificamos, é uma transformação canônica e sabemos que durante o desenvolvimento há uma distorção do espaço de fases. Verifica-se pela\ref{eq:intpoin6} que essas áreas também são invariantes.
+
+É possível encontrar a forma mais geral do campo vetorial que implica na invariância da integral de Poincaré. Considere que a integral de linha $\tilde{I}_1$ do campo vetorial $\mathbf{V}=(\mathbf{v},\mathbf{u})$ é a integral invariante universal, então considere que o campo possua a forma
+\begin{align}\label{eq:intpoin7}
+V_i=\frac{1}{2}cz^j\omega^{ij}+\frac{\partial \varPhi}{\partial z^i}\equiv \left(\frac{1}{2}cp_a+\frac{\partial \varPhi}{\partial q^a},-\frac{1}{2}cq^a+\frac{\partial \varPhi}{\partial p_a}\right)\,.
+\end{align}
+onde $\varPhi$ é uma função arbitrária.
+Se $\calC:t=t_0$ é uma curva simultânea no tubo de vórtices usando a forma paramétrica dessa curva podemos escrever $\tilde{I}_1$ como uma integral definida
+\begin{align}\label{eq:intpoin8}
+\tilde{I}_1&=\int\limits_{\calC}\bV\cdot d\bz =\int\limits_{0}^{l}\bV\cdot \frac{\partial \bz}{\partial \alpha}d\alpha\,.
+\end{align} 
+Por causa da invariância da integral, têm-se que a taxa de variação temporal da \ref{eq:intpoin8}, seu cálculo direto nos leva à
+\begin{align}\label{eq:intpoin9}
+\frac{d\tilde{I}_1}{dt}=\oint\limits_{\calC}\G\left(\bz,t\right)\cdot d\bz=0\,,
+\end{align}
+esse novo campo é
+\begin{align}\label{eq:intpoin10}
+G_i=\left(\frac{\partial V_i}{\partial z^j}-\frac{\partial V_j}{\partial z^i}\right)\omega^{jk}\frac{\partial H}{\partial z^k}+\frac{\partial V}{\partial t}\,.
+\end{align}
+
+A análise anterior foi feita para um tubo de vórtices arbitrários, a \ref{eq:intpoin9} anula-se para qualquer curva contida no hiperplano $t=cte$. Isso nos leva à implicação de que $\G$ é um campo conservativo, ou seja, têm-se $\partial_lG_i-\partial_iG_l=0$, ou de forma explicita
+\begin{align}\label{eq:intpoin11}
+\frac{\partial W_{li}}{\partial z^j}\omega^{jk}\frac{\partial H}{\partial z^k}+\frac{\partial W_{li}}{\partial t}+W_{lj}\omega^{jk}\frac{\partial^2H}{\partial z^k\partial z^i}-W_{ij}\omega^{jk}\frac{\partial^2H}{\partial z^k\partial z^l}=0\,.
+\end{align}
+Se a integral em questão é universal, então a \ref{eq:intpoin11} é válida para qualquer hamiltoniana, e portanto
+\begin{align*}
+\frac{\partial W_{li}}{\partial z^j}=\frac{\partial W_{li}}{\partial t}=0\,,
+\end{align*}
+e
+\begin{align}\label{eq:intpoin12}
+W_{lj}\omega^{jk}\frac{\partial^2H}{\partial z^k\partial z^i}=W_{ij}\omega^{jk}\frac{\partial^2H}{\partial z^k\partial z^l}\,.
+\end{align}
+Então têm-se que
+\begin{align}\label{eq:intpoin13}
+\frac{\partial V_j}{\partial z^i}-\frac{\partial V_i}{\partial z^j}-\zeta\omega^{ij}=\frac{\partial}{\partial z^i}\left(V_j-\frac{1}{2}\zeta z^k\omega_{kj}\right)-\frac{\partial}{\partial z^j}\left(V_i-\frac{1}{2}\zeta z^k\omega_{ki}\right)=0\,,
+\end{align}
+a partir da condição de que o campo $G$ é conservativo, deve existir alguma função $\varPhi$ tal que,
+\begin{align}\label{eq:intpoin14}
+\bm{\nabla}\varPhi=\G\,,
+\end{align}
+ou seja, a \ref{eq:intpoin13} em conjunto com a \ref{eq:intpoin14} nos leva à
+\begin{align}\label{eq:intpoin15}
+V_i-\frac{1}{2}\zeta z^k\omega_{ki}=\frac{\partial \varPhi}{\partial z^i}\,,
+\end{align}
+e como havia sido colocado anteriormente, a forma do campo é
+\begin{align}\label{eq:intpoin16}
+V_i=\frac{1}{2}\zeta z^k\omega_{ki}+\frac{\partial \varPhi}{\partial z^i}\,.
+\end{align}
+
+Agora pode-se avaliar $\tilde{I}_1$ utilizando a \ref{eq:intpoin16}
+\begin{align}
+\oint\limits_{\calC}V_idz^i=\frac{\zeta}{2}\oint\limits_{\calC}\p d\q-\q d\p+\cancelto{0}{\oint\limits_{\calC}\bm{\nabla}\varPhi d\bz}=\zeta \oint\limits_{\calC}\p d\q\,.
+\end{align}
+
+Conclui-se que qualquer invariante é um múltiplo da integral de Poincaré e por isso esta é chamada de \textit{integral invariante universal}.
+
+As integrais invariantes de Poincaré-Cartan $I$ e de Poincaré $I_1$, são ditas relativas devido ao domínio fechado e de primeira ordem por envolver apenas diferenciais lineares sob sinal de integração, existem outras integrais invariantes universais no espaço de fases, como a integral
+\begin{align}
+J_{2s}=\int\int\cdots \int \int dq^1\cdots dq^sdp_1\cdots dp_s
+\end{align}
+que foi verificada como uma integral invariante quando discutimos o Teorema de Liouville.
+
+\subsection{Integrais Invariantes e Transformações Canônicas}\label{subsec46}
+
+Verificamos que uma transformação $\bz\to \Z$ é canônica se e somente se preserva a canonicidade das equações de Hamilton independentemente da hamiltoniana. Podemos derivar a condição necessária da canonicidade de uma transformação usando integrais invariantes.
+
+Seja $\gamma: t=t'$ uma curva fechada e outra curva de eventos simultâneos $\gamma_0:t=t_0$ sobre o tubo de vórtices no espaço de fases estendido. Como verificamos anteriormente a integral de Poincaré-Cartan é invariante em relação a $\gamma_i$
+\begin{align}\label{eq:transinv1}
+\oint\limits_{\gamma}\p d\q-Hdt=\oint\limits_{\gamma_0}\p d\q-\cancelto{0}{Hdt}\,.
+\end{align}
+
+Tendo mãos de um outra parametrização do espaço de fases estendido $\left(\Q,\PP,t\right)$, se impormos que a transformação $\bz\to \Z$ é canônica, ela não alterará a estrutura canônica das equações de movimento. Tomamos a circulação sob as mesmas curvas nas novas coordenadas e obtemos
+\begin{align}\label{eq:transinv2}
+\oint\limits_{\gamma'}\PP d\Q-H'dt=\oint\limits_{\gamma_0'}\P d\Q\,.
+\end{align}
+Se passarmos o lado direito da \ref{eq:transinv2} para as antigas coordenadas através de uma transformação canônica, a integral continuará sendo uma integral invariante de primeira ordem, mas agora nas coordenadas $\p,\q$
+\begin{align}
+\oint\limits_{\gamma'}\PP d\Q&=\zeta\oint\limits_{\gamma_0}\p d\q\,,
+\end{align}
+ou seja,
+\begin{align}
+\oint\limits_{\gamma}\PP d\Q-H'dt&=\zeta\oint\limits_{\gamma_0}\p d\q-Hdt\,,
+\end{align}
+e se expressarmos $\left(\Q,\PP\right)$ em termos de $\left(\p,\q\right)$ o caminho de integração será o mesmo e é possível comparar os dois integrandos
+\begin{align}
+\oint\limits_{\gamma}\PP d\Q-\zeta \p d\q+\left(H-H'\right)dt=0
+\end{align}
+por se tratar de uma integral fechada, podemos adicionar ao integrando a diferencial de uma função arbitrária $F$ para obter
+\begin{align}
+dF=\zeta\left(\p d\q-H\right)dt-\PP d\Q+H'dt
+\end{align}
+$F$ é a função geradora da transformação canônica. Foi demonstrado que se uma transformação num espaço de fases é canônica, então existe uma função $\xi$ e uma constante $\zeta$ que satisfaz a equação acima. Esse resultado foi encontrado anteriormente em \ref{eq:fungera} quando consideramos uma transformação canônica univalente, $\zeta=1$.
+% ----------------------------------------------------------
+% Seção de explicações
+% ----------------------------------------------------------
+
+% ---
+% Finaliza a parte no bookmark do PDF, para que se inicie o bookmark na raiz
+% ---
+\bookmarksetup{startatroot}% 
+% ---
+
+% ---
+% Conclusão
+% ---
+\section*{Considerações finais}
+\addcontentsline{toc}{section}{Considerações finais}
+Os sistemas de equações lagrangiano e hamiltoniano são equivalentes, verificamos que a hamiltoniana é a transformação de Legendre da lagrangiana e que essa reduz a ordem das equações diferenciais dobrando a quantidade de equações. Com as transformações canônicas podemos simplificar generosamente nossas equações de movimento sem alterar a estrutura simplética das equações de Hamilton. As transformações canônicas podem ser descritas a partir de uma função, chamada função geradora, a ação é uma função geradora assim como a hamiltoniana.
+
+Procurando um método mais geral e poderoso para integração das equações de movimento, Hamilton e Jacobi desenvolveram o método de Hamilton-Jacobi que nos permite encontrar uma função geradora da transformação canônica que desenvolve o sistema dinâmica estudado em questão.
+
+A partir Teorema de Liouville afirma sobre a invariância do volume no espaço de fases sob fluxo hamiltoniano, consequência natural da ação das transformações canônicas (como evolução temporal) sobre um sistema hamiltoniano. Há uma variedade de formas diferenciais que também são preservadas sob fluxo hamiltoniano, assim como o próprio Teorema de Liouville. O fluxo hamiltoniano preserva a estrutura simplética do espaço de fases, Poincaré descobriu uma série de formas invariantes, que aparecem como explicações elementares e gerais da teoria das variedades simpléticas\cite{arnold2013mathematical}, poderíamos até mesmo substituir o princípio da ação mínima pelos resultados obtidos com o estudo das integrais invariantes.
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ---
+% Título e resumo em língua estrangeira
+% ---
+
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+
+% titulo em inglês
+\titulo{Topics in Classical Mechanics}
+\emptythanks
+\maketitle
+
+% resumo em português
+\renewcommand{\resumoname}{Abstract}
+\begin{resumoumacoluna}
+ \begin{otherlanguage*}{english}
+ 	Hamiltonian formalism has many powerful tools that simplify the process of describing a classical mechanical system. Using the canonical transformations we can use an infinity of transformations in the hamilton equations which will preserve its canonicity. It is possible to develop more general and direct methods of integrating the equations of motion. Those methods are, particularly, more powerful and general than those used in Lagrangian formalism.
+   
+   \vspace{\onelineskip}
+ 
+   \noindent
+   \textbf{Key-words}: classical mechanics. Legendre transformation. hamiltonian dynamics. canonical transformation. sympletic geometry. Hamilton-Jacobi method. separation of variables. invariants integrals.
+ \end{otherlanguage*}  
+\end{resumoumacoluna}
+
+% ]  				% FIM DE ARTIGO EM DUAS COLUNAS
+% ---
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{tops}
+%\begin{thebibliography}{9}
+%	\bibitem{latexcompanion} 
+%	Michel Goossens, Frank Mittelbach, and Alexander Samarin. 
+%	\textit{The \LaTeX\ Companion}. 
+%	Addison-Wesley, Reading, Massachusetts, 1993.
+%	
+%	\bibitem{einstein} 
+%	Albert Einstein. 
+%	\textit{Zur Elektrodynamik bewegter K{\"o}rper}. (German) 
+%	[\textit{On the electrodynamics of moving bodies}]. 
+%	Annalen der Physik, 322(10):891–921, 1905.
+%	
+%	\bibitem{knuthwebsite} 
+%	Knuth: Computers and Typesetting,
+%	\\\texttt{http://www-cs-faculty.stanford.edu/\~{}uno/abcde.html}
+%\end{thebibliography}
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Há diversas soluções prontas para glossário em LaTeX. 
+% Consulte o manual do abnTeX2 para obter sugestões.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% ----------------------------------------------------------
+\chapter{Formas Diferencias}
+%Hwa-Chung Lee, Proc. Roy Soc. Edinburg, A LXII (1947) 237.
+\chapter{Produto Exterior}
+\chapter{Teorema de Stokes}
+% ----------------------------------------------------------
+
+
+\end{apendicesenv}
+% ---
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+\cftinserthook{toc}{AAA}
+% ---
+% Inicia os anexos
+% ---
+%\anexos
+\begin{anexosenv}
+
+% ---
+%\chapter{Chato}
+%Hwa-Chung Lee, Proc. Roy Soc. Edinburg, A LXII (1947) 237.
+% ---
+%
+%\lipsum[31]
+%
+\end{anexosenv}
+
+
+\end{document}
